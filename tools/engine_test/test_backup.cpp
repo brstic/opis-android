@@ -55,7 +55,9 @@ int main(int, char **argv) {
     std::vector<uint8_t> shorter(want.begin(), want.end() - 1);
     diff.clear(); CHECK(en.restoreCoding(bus, ic, cname, shorter, true, diff) == -1);
     // a text setting (the battery's serial number in the gateway): written as text, read back the same
-    int gw = -1; for (int i = 0; i < (int)en.pack.mods.size(); i++) if (en.pack.mods[i].addr == 0x19 && en.pack.mods[i].link == 0) { gw = i; break; }
+    // (a gateway reached only over Ethernet / DoIP is not on this CAN bus: skipped)
+    int gw = -1; for (int i = 0; i < (int)en.pack.mods.size(); i++)
+        if (en.pack.mods[i].addr == 0x19 && en.pack.mods[i].link == 0 && Engine::reachable(bus, en.pack.mods[i])) { gw = i; break; }
     int ba = -1; if (gw >= 0) { en.selectModule(gw); ba = en.codingEntry(gw, "Battery Adaption"); }
     if (ba >= 0) {
         Coding b1; CHECK(en.readCoding(bus, gw, ba, b1));

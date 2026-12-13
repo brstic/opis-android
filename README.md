@@ -180,7 +180,7 @@ tools/op2-cli/build.sh && ./op2-cli /dev/cu.usbmodemXXXX ident   # a real OpenPo
   (STN and a cheap clone), DoIP framing and a DoIP scan, OBD-II, record and replay. All against the simulated car,
   on the computer and, built with the NDK, on the phone itself (`tools/run-engine-tests.sh`).
 - **Every vehicle line of a full installation** (87 packs, `tools/engine_test/run_pack.sh`): a simulated car is
-  built from each pack and every guided job is run against it (1288 jobs), over CAN and, where the line has it, over
+  built from each pack and every guided job is run against it (about 1500 jobs), over CAN and, where the line has it, over
   DoIP; coding backup, compare and restore, text fields and whole-coding writes, and online authorization with a
   simulated token.
 - **On a phone** (Moto G60, Android 12): connect, VIN detection, check of the car, faults, live data, coding,

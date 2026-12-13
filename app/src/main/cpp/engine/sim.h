@@ -146,7 +146,7 @@ public:
         int k = 0;
         // one unit the gateway is coded for stays silent (as if unplugged): the last CAN unit with an address
         silent = -1;
-        for (const pk::Module &m : p.mods) if (m.link == 0 && m.addr >= 0 && m.addr != 0x19 && !m.ids.empty()) silent = m.addr;
+        for (const pk::Module &m : p.mods) if (m.link == 0 && m.addr >= 0 && m.addr != 0x19 && m.addr != 0x17 && !m.ids.empty()) silent = m.addr;
         std::vector<int> fitted;
         for (const pk::Module &m : p.mods) {
             if (m.addr >= 0) fitted.push_back(m.addr);

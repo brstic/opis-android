@@ -16,18 +16,21 @@ int main(int argc, char **argv) {
     CHECK(en.loadPack(argv[1], err)); CHECK(en.pack.pvd.ok);
     sim::SimBus bus; bus.car.fromPack(en.pack, "WVWZZZAUZKW000001", true);
     // a protected unit (the simulator protects 17 and 19) with an editable coding whose first setting is plain
-    int ic = -1, cr = -1; Coding c;
+    int ic = -1, cr = -1, writable = 0; Coding c;
     for (int want : {0x17, 0x19})
         for (int i = 0; i < (int)en.pack.mods.size() && ic < 0; i++) {
             const pk::Module &m = en.pack.mods[i];
-            if (m.addr != want || m.link != 0 || m.ids.empty() || m.addr == bus.car.silent) continue;
+            if (m.addr != want || m.link != 0 || !Engine::reachable(bus, m) || m.addr == bus.car.silent) continue;
             en.selectModule(i);
             for (int e = 0; e < (int)en.entries.size(); e++) {
                 if (en.entries[e].cat != 'C' || en.codingEntry(i, en.entries[e].name) != e) continue;
+                writable++;
                 Coding t; if (!en.readCoding(bus, i, e, t) || t.fields.empty() || t.fields[0].text || t.fields[0].bits > 16) continue;
                 ic = i; cr = e; c = t; break;
             }
         }
+    // the pack's protected units have no coding that can be written at all: nothing to authorize here
+    if (ic < 0 && writable == 0) { printf("SFD TEST N/A (no protected unit with a writable coding in this pack)\n"); return 0; }
     CHECK(ic >= 0);
     if (ic < 0) { printf("SFD TEST FAILED (no protected unit with a coding)\n"); return 1; }
     printf("testing with %s: %s\n", en.pack.S(en.pack.mods[ic].name).c_str(), en.entries[cr].name.c_str());
