@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OPIS" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F5F6F8</item>
+        <!-- system start screen: the OPIS icon on its dark background -->
+        <item name="android:windowSplashScreenBackground">#111418</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#111418</item>
+    </style>
+</resources>

@@ -1,0 +1,15 @@
+{
+  "_doc": [
+    "Public, community-sourced VW Group additive login codes, merged into data packs at build time.",
+    "These are NOT extracted from the encrypted ODIS guided functions. Each entry must cite a public source",
+    "(Ross-Tech/VCDS wiki, forum, service literature) in 'source'. A WRONG code costs the control unit one of",
+    "its unlock attempts, so only add codes you have verified. The engine sends 27 <lvl>/27 <lvl+1> with",
+    "key = seed + code; 'lvl' comes from the pack (loginLevel), not from here.",
+    "",
+    "Match keys (all optional except code): 'addr' = VW diagnostic address (int) the entry applies to;",
+    "'ecu' = regex matched against the module's ECU short name; 'func' = substring of a function's name the",
+    "code is for (else module-wide); 'var' = substring of an ECU-variant name the code is for; 'note' = what",
+    "the code unlocks. An entry with neither addr nor ecu is ignored (too broad)."
+  ],
+  "codes": []
+}

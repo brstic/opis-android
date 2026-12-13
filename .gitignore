@@ -1,0 +1,30 @@
+local.properties
+.gradle/
+build/
+*.iml
+.idea/
+.DS_Store
+captures/
+.cxx/
+app/release/
+/op2-cli
+# release signing - LOCAL ONLY (the key lives outside the repo)
+keystore.properties
+*.jks
+*.keystore
+tools/elm-sim/test_elm
+tools/elm-sim/elm_sim
+tools/test/test_vw
+
+# vehicle data is never part of the repository
+data/
+*.otrace
+tools/engine_test/test_engine
+tools/elm-sim/elm_sim
+__pycache__/
+.kotlin/
+tools/engine_test/test_doip
+tools/engine_test/test_jobs
+tools/engine_test/test_backup
+tools/engine_test/test_sfd
+tools/engine_test/check_pack
